@@ -1,44 +1,31 @@
 # LOMBOK KURIR — MVP PWA
 
-Prototipe aplikasi pemesanan ojek dan antar barang untuk Pulau Lombok. Dibuat sebagai PWA ringan tanpa framework build, sehingga mudah dicoba dan di-host sebagai situs statis.
+Prototipe PWA responsif untuk pemesanan ojek dan antar barang di Pulau Lombok.
 
-## Fitur yang tersedia
+## Yang ada di demo
 
-- Form pemesanan ojek atau antar barang.
-- Estimasi tarif demo: Rp5.000 + Rp2.000/km.
-- Tampilan antrean mitra kurir dan pembaruan status pesanan.
-- Ringkasan operasional admin.
-- Ekspor CSV untuk diimpor ke Google Sheets.
-- Layout responsif dan PWA/offline shell.
-- Data demo tersimpan di `localStorage` browser.
+- Halaman masuk dan pendaftaran dengan pemilihan peran **Konsumen** atau **Mitra Kurir**.
+- Dashboard berbeda: konsumen melihat riwayat/membuat pesanan; kurir melihat antrean, menerima pesanan dan memperbarui status.
+- Dashboard admin disediakan sebagai rancangan, tetapi akun/admin tidak dapat dibuat dari pendaftaran publik.
+- Estimasi tarif contoh Rp5.000 + Rp2.000/km.
+- Tampilan PWA dan ekspor CSV untuk Google Sheets (perlu akun admin/backend untuk diaktifkan dengan aman).
 
 ## Jalankan lokal
 
-Service worker/PWA memerlukan localhost atau HTTPS. Dari folder proyek:
+Dari folder proyek:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Buka `http://localhost:8000` di browser. Untuk melihat demo, buat pesanan di tab **Pesan layanan**, lalu buka **Mitra kurir** atau **Admin**. Pasang melalui menu browser **Install app / Tambahkan ke layar utama**.
+Buka `http://localhost:8000`. Daftar sebagai konsumen atau mitra kurir. Untuk mencoba kedua dashboard, gunakan browser/profil terpisah; catatan bahwa data tetap lokal per browser dan tidak tersinkron ke perangkat lain.
 
-## Publikasikan
+## Hosting
 
-Cara paling sederhana: aktifkan GitHub Pages untuk branch `main`, folder `/ (root)`, atau hubungkan repository ke Vercel sebagai static site. Gunakan HTTPS untuk instalasi PWA. Setelah hosting aktif, buka URL dari Android Chrome dan pilih **Tambahkan ke layar utama**.
+Aktifkan GitHub Pages pada branch `main`, folder `/ (root)`, atau hubungkan repository ke hosting static HTTPS. Di Android Chrome, buka URL hosting lalu pilih **Tambahkan ke layar utama**.
 
-## Ekspor ke Google Sheets
+## Batasan keamanan dan operasional
 
-Pada tab **Admin**, klik **Unduh CSV untuk Google Sheets**. Di Google Sheets pilih **File → Impor → Upload** lalu unggah file CSV.
+Ini **hanya prototipe UI, bukan sistem akun privat atau aplikasi yang siap menerima transaksi**. Akun dan pesanan disimpan di `localStorage`; hash kata sandi di browser tidak menggantikan autentikasi server. Pengguna dapat memodifikasi data lokal melalui browser. Role UI bukan kontrol akses yang aman.
 
-## Batasan penting sebelum operasional nyata
-
-Versi ini **belum siap menerima transaksi sungguhan**. Ini hanya front-end demo:
-
-- Tidak ada backend/database bersama; data hanya ada di browser/perangkat yang membuatnya.
-- Tidak ada login pelanggan, verifikasi kurir/admin, atau otorisasi.
-- Tab kurir dan admin hanyalah tampilan demo, bukan sistem akses aman.
-- Tidak ada pemesanan online lintas perangkat, GPS/live tracking, notifikasi, pembayaran, atau sinkronisasi Google Sheets otomatis.
-- Estimasi tarif hanya nilai contoh; tetapkan tarif, komisi, area, jam layanan, biaya pembatalan, dan prosedur keselamatan resmi sebelum peluncuran.
-- Font eksternal memerlukan internet; aplikasi inti tidak membutuhkan API key.
-
-Jangan masukkan informasi pribadi atau data pelanggan sungguhan ke demo ini. Untuk peluncuran publik, tahap selanjutnya adalah memasang backend (misalnya Supabase), autentikasi dan kebijakan akses, proteksi data pribadi, serta integrasi peta/notifikasi yang sudah diuji.
+Dashboard admin belum dapat digunakan dan tidak ada admin publik. Jangan simpan data atau kata sandi sungguhan. Sebelum peluncuran perlu backend seperti Supabase: Auth, tabel database, Row Level Security yang diuji, aturan akses admin/kurir/konsumen di sisi server, verifikasi identitas/kurir, kebijakan privasi, serta backup dan pemulihan akun. Pesanan lintas perangkat, GPS, notifikasi dan sinkronisasi Google Sheets otomatis belum tersedia.
