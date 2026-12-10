@@ -1,0 +1,14 @@
+{
+  "name": "LOMBOK KURIR",
+  "short_name": "LOMBOK KURIR",
+  "description": "Pesan ojek dan kirim barang di Pulau Lombok.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f5",
+  "theme_color": "#147a50",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

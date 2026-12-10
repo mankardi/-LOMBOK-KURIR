@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#147a50">
+  <meta name="description" content="Pesan ojek dan kirim barang di Lombok dengan mudah bersama Lombok Kurir.">
+  <title>LOMBOK KURIR — Ojek & Antar Barang</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Lombok Kurir beranda">
+      <span class="brand-mark" aria-hidden="true">LK</span>
+      <span><strong>LOMBOK <em>KURIR</em></strong><small>ANTAR CEPAT, HATI TENANG</small></span>
+    </a>
+    <div class="top-actions"><span class="service-live"><i></i> Layanan aktif</span><button class="install-btn" id="installBtn" hidden>Pasang aplikasi</button></div>
+  </header>
+
+  <main class="shell" id="home">
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow">LAYANAN LOKAL UNTUK LOMBOK</span><h1>Perjalanan dan kiriman,<br><span>lebih mudah.</span></h1><p>Pesan ojek atau kirim barang bersama mitra kurir lokal Lombok.</p></div>
+      <div class="hero-badge" aria-label="Melayani seluruh Pulau Lombok"><span>LOMBOK</span><strong>NTB</strong><small>LOKAL • ANDAL</small></div>
+    </section>
+
+    <nav class="role-tabs" aria-label="Pilih tampilan aplikasi">
+      <button class="role-tab active" data-view="customer">Pesan layanan</button>
+      <button class="role-tab" data-view="driver">Mitra kurir</button>
+      <button class="role-tab" data-view="admin">Admin</button>
+    </nav>
+
+    <section class="view active" id="customerView">
+      <div class="section-heading"><div><span class="eyebrow">PELANGGAN</span><h2>Mau ke mana hari ini?</h2></div><span class="area-pill">Mataram & seluruh Lombok</span></div>
+      <div class="customer-grid">
+        <form class="card booking-card" id="bookingForm">
+          <div class="service-picker" role="group" aria-label="Jenis layanan">
+            <button type="button" class="service-choice selected" data-service="Ojek"><span class="service-icon">🏍️</span><strong>Ojek</strong><small>Antar penumpang</small></button>
+            <button type="button" class="service-choice" data-service="Antar barang"><span class="service-icon">📦</span><strong>Antar barang</strong><small>Paket & dokumen</small></button>
+          </div>
+          <input type="hidden" id="serviceType" value="Ojek">
+          <label for="customerName">Nama pemesan</label><input id="customerName" name="name" placeholder="Nama Anda" autocomplete="name" required maxlength="60">
+          <label for="customerPhone">Nomor WhatsApp</label><input id="customerPhone" name="phone" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" required maxlength="20">
+          <label for="pickup">Lokasi jemput</label><input id="pickup" name="pickup" placeholder="Contoh: Bandara Lombok" required maxlength="140">
+          <label for="destination">Lokasi tujuan</label><input id="destination" name="destination" placeholder="Contoh: Kota Mataram" required maxlength="140">
+          <div class="form-row"><div><label for="distance">Perkiraan jarak (km)</label><input id="distance" name="distance" type="number" min="1" max="100" value="5" required></div><div><label for="notes">Catatan (opsional)</label><input id="notes" name="notes" placeholder="Detail tambahan" maxlength="120"></div></div>
+          <div class="fare-box"><span>Estimasi tarif tunai</span><strong id="fareEstimate">Rp 15.000</strong><small>Tarif demo: Rp5.000 + Rp2.000/km. Konfirmasi tarif dengan admin sebelum operasional.</small></div>
+          <button class="primary-btn" type="submit">Buat pesanan <span>→</span></button>
+          <p class="fine-print">Dengan memesan, Anda setuju dihubungi mitra untuk koordinasi penjemputan.</p>
+        </form>
+        <aside class="side-column">
+          <div class="card service-card"><span class="eyebrow">CARA KERJA</span><h3>Pesan dalam 3 langkah</h3><ol class="steps"><li><span>1</span><div><strong>Isi perjalanan</strong><small>Masukkan jemput dan tujuan.</small></div></li><li><span>2</span><div><strong>Tunggu kurir</strong><small>Pesanan tampil di antrean mitra.</small></div></li><li><span>3</span><div><strong>Pantau status</strong><small>Hubungi kurir untuk koordinasi.</small></div></li></ol></div>
+          <div class="notice-card"><span>📍</span><div><strong>Menjangkau Pulau Lombok</strong><p>Mataram, Lombok Barat, Tengah, Timur, dan Utara. Ketersediaan mitra bergantung pada area dan waktu.</p></div></div>
+          <div class="card recent-card"><div class="card-title"><div><span class="eyebrow">PESANAN ANDA</span><h3>Terbaru</h3></div><span class="count" id="customerOrderCount">0</span></div><div id="customerOrders" class="order-list"><p class="empty-state">Pesanan terbaru akan tampil di sini.</p></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="driverView">
+      <div class="section-heading"><div><span class="eyebrow">DASHBOARD MITRA</span><h2>Antrean pesanan</h2><p class="subheading">Terima pesanan dan perbarui status layanan.</p></div><span class="area-pill">Mode demonstrasi</span></div>
+      <div class="notice-card warning"><span>ℹ️</span><div><strong>Belum ada akun kurir</strong><p>Ini demo lokal tanpa login atau pembagian pesanan online. Jangan masukkan data pelanggan sungguhan sebelum backend dan autentikasi diaktifkan.</p></div></div>
+      <div class="driver-list" id="driverOrders"></div>
+    </section>
+
+    <section class="view" id="adminView">
+      <div class="section-heading"><div><span class="eyebrow">PANEL OPERASIONAL</span><h2>Ringkasan pesanan</h2><p class="subheading">Data demo tersimpan di browser perangkat ini.</p></div><button class="outline-btn" id="exportBtn">Unduh CSV untuk Google Sheets</button></div>
+      <div class="stats-grid"><article class="stat-card"><span>Total pesanan</span><strong id="statTotal">0</strong><small>di perangkat ini</small></article><article class="stat-card"><span>Menunggu kurir</span><strong id="statPending">0</strong><small>belum diterima</small></article><article class="stat-card"><span>Selesai</span><strong id="statDone">0</strong><small>pesanan selesai</small></article><article class="stat-card"><span>Nilai pesanan</span><strong id="statRevenue">Rp 0</strong><small>estimasi seluruh status</small></article></div>
+      <div class="card table-card"><div class="card-title"><div><span class="eyebrow">DAFTAR PESANAN</span><h3>Semua pesanan</h3></div><button class="text-btn" id="clearBtn">Hapus data demo</button></div><div class="table-scroll"><table><thead><tr><th>ID / WAKTU</th><th>PELANGGAN</th><th>LAYANAN</th><th>RUTE</th><th>TARIF</th><th>STATUS</th></tr></thead><tbody id="adminTable"><tr><td colspan="6" class="empty-state">Belum ada pesanan.</td></tr></tbody></table></div></div>
+      <div class="sheets-hint"><strong>Google Sheets:</strong> Unduh CSV, lalu impor ke Google Sheets melalui <em>File → Impor → Upload</em>. Sinkronisasi otomatis perlu backend/API dan belum diaktifkan di demo ini.</div>
+    </section>
+
+    <footer><span>© <span id="year"></span> LOMBOK KURIR</span><span>Demo MVP • PWA</span><button id="helpBtn" class="footer-link">Bantuan & keamanan</button></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="helpDialog"><div class="dialog-head"><h2>Info penting</h2><button class="close-btn" id="closeDialog" aria-label="Tutup">×</button></div><p>Versi ini adalah prototipe front-end. Data pesanan disimpan hanya di browser lokal dan tidak dibagikan dengan kurir/admin lain. Tidak ada login, peta real-time, pembayaran, atau integrasi otomatis Google Sheets.</p><p>Jangan gunakan untuk transaksi atau data pelanggan sungguhan sampai backend aman, kebijakan privasi, tarif final, verifikasi kurir, dan prosedur keselamatan disiapkan.</p><button class="primary-btn" id="closeDialogAction">Mengerti</button></dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>
